@@ -17,7 +17,7 @@ Configure via environment variables (e.g., `.env`).
 
 | Key | Description | Required |
 |---|---|---|
-| `OPENAI_API_KEY` | Used for CVE ID extraction and reply generation | Yes (if OpenAI used) |
+| `OPENAI_API_KEY` | Used for topic extraction and reply generation | Yes (if OpenAI used) |
 | `GEMINI_API_KEY` | Used for multi-reply JSON generation | Yes (if Gemini used) |
 
 ## Advisory Posting (OAuth2 + S3 + middleware)
@@ -42,7 +42,7 @@ Configure via environment variables (e.g., `.env`).
 
 | Key | Description | Required |
 |---|---|---|
-| `TRANSILIENCE_API_KEY` | Key for Transilience CVE API | Yes (for CVE lookup) |
+| `TRANSILIENCE_API_KEY` | Key for a specific knowledge source API | Yes (if that source is used) |
 
 ## Token generation flow
 

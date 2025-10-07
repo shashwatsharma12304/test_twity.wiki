@@ -8,12 +8,12 @@ This page documents high-level entrypoints and primary functions used by the bot
 - `process_and_reply(username: str) -> None`
   - Fetches recent mentions for `username`
   - Runs guardrails + blacklist checks
-  - Extracts CVE IDs, fetches CVE details, and generates threaded replies
+  - Extracts topics, fetches details, and generates threaded replies
   - Posts replies via `TwitterBot.post_tweet_thread`
 
 ### src/scripts/post_advisories.py
-- `post_advisories(start_date: str, end_date: str, middleware_url: str, cta_url: str = "https://threatintel.transilience.cloud", access_token: Optional[str] = None, workdir: Optional[str] = None, verbose: bool = True) -> PostAdvisoriesResult`
-  - Fetches advisory metadata from middleware
+- `post_advisories(start_date: str, end_date: str, middleware_url: str, cta_url: str = "https://your-platform.com", access_token: Optional[str] = None, workdir: Optional[str] = None, verbose: bool = True) -> PostResult`
+  - Fetches scheduled content metadata from middleware
   - Downloads PDF/HTML from S3, renders images, uploads media, and posts
   - Returns summary object with successes, failures, and workdir
 

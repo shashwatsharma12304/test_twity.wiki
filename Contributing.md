@@ -26,4 +26,4 @@ Thanks for your interest in improving Twity!
 ## Security
 
 - Do not commit secrets; use `.env` and secret managers
-- Report vulnerabilities privately via issue templates or security email
+- Report vulnerabilities or bugs privately via issue templates or a designated security contact.

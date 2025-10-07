@@ -29,12 +29,12 @@ src/
 1. `TwitterBot.fetch_mentions(window)` pulls mentions, filters self-replies
 2. Parent tweet is fetched for context; URLs are summarized
 3. Guardrails run; blacklist checked
-4. CVE IDs extracted (OpenAI); CVE details fetched from Transilience API
+4. Key topics are extracted (OpenAI); details are fetched from a knowledge source
 5. Replies generated (Gemini/OpenAI) and posted as a thread
 
 ## Advisories flow
 
-1. `post_advisories(start,end,middleware_url)` fetches advisory metadata
+1. `post_scheduled_content(start,end,middleware_url)` fetches content metadata
 2. Assets downloaded from S3 (PDF/HTML)
 3. First page rendered to JPEG (PyMuPDF/Playwright)
 4. Images uploaded to X via v2 media endpoints
