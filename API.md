@@ -1,60 +1,29 @@
 # API Reference
 
-This page documents high-level entrypoints and primary functions used by the bot.
+This page documents the reusable functions in the core `src/bot` directory and the example scripts that use them.
 
-## Scripts
+## Core Logic (`src/bot`)
 
-### src/scripts/reply_mentions.py
-- `process_and_reply(username: str) -> None`
-  - Fetches recent mentions for `username`
-  - Runs guardrails + blacklist checks
-  - Extracts topics, fetches details, and generates threaded replies
-  - Posts replies via `TwitterBot.post_tweet_thread`
+### `config.py`
+- `Config.get(*keys: str, default: Any = None) -> Any`
+  - Loads and provides access to values from `config.json`.
 
-### src/scripts/post_advisories.py
-- `post_advisories(start_date: str, end_date: str, middleware_url: str, cta_url: str = "https://your-platform.com", access_token: Optional[str] = None, workdir: Optional[str] = None, verbose: bool = True) -> PostResult`
-  - Fetches scheduled content metadata from middleware
-  - Downloads PDF/HTML from S3, renders images, uploads media, and posts
-  - Returns summary object with successes, failures, and workdir
+### `guardrails.py`
+- `Guardrails.check(query: str) -> bool`
+  - Checks if a query is relevant to the domain specified in `config.json`.
 
-- `build_post(a: Advisory, cta_url: str) -> str`
-  - Produces a 280-safe post string with hashtags and marketing text
+### `utils.py`
+- `get_urls_summary(parent_tweet_text: str) -> str`
+  - Extracts URLs from a tweet and summarizes their content using a prompt configured in `config.json`.
 
-## Core bot
+## Example Implementations (`src/scripts`)
 
-### src/bot/twitter_bot.py
-- `class TwitterBot(username: str, state_file: str = "last_replied.json")`
-  - `fetch_mentions(time_in_minutes: int) -> List[Dict]`
-  - `fetch_tweet_details(tweet_id: str) -> Optional[Dict]`
-  - `fetch_parent_tweet(tweet_id: str) -> Optional[Dict]`
-  - `get_user_details(user_id: str) -> str`
-  - `post_tweet_thread(tweet_id: str, reply_texts: List[str]) -> None`
+The files in this directory are meant to be run directly or scheduled. They are examples of how to use the core logic for a specific domain.
 
-## Auth
+### `reply_mentions.py`
+- `process_and_reply(username: str = None) -> None`
+  - An end-to-end script that fetches mentions, validates them using `Guardrails`, extracts domain-specific entities (as defined in `config.json`), fetches details, and posts threaded replies.
 
-### src/bot/auth.py
-- `get_twitter_auth() -> Dict[str, Optional[str]]`
-- `create_oauth_session() -> OAuth1Session`
-- `get_transilience_api_key() -> Optional[str]`
-
-### src/bot/x_auth.py
-- `ensure_access_token(...) -> str`
-- `assert_user_context_or_explain(access_token: str)`
-- `get_oauth2_headers(token: str) -> Dict[str, str]`
-
-## Checker & Slack
-
-### src/bot_checker/checker.py
-- `Checker.mapper(time_in_minutes: int) -> None`
-- `Checker.prepare_slack_messages() -> List[str]`
-
-### src/bot_checker/slack.py
-- `Slack.send_simple_message(message: str, channel_id: str) -> Dict`
-- `Slack.send_simple_message_with_title(title: str, message: str, channel_id: str) -> Dict`
-
-## Modal entrypoints (main.py)
-
-- `scheduled_twitter_bot()`
-- `scheduled_checker()`
-- `scheduled_post_advisories()`
-- `main()` (local testing entrypoint)
+### `post_advisories.py`
+- `post_scheduled_content(...) -> PostAdvisoriesResult`
+  - A script that fetches data from a middleware source, formats it using a template from `config.json`, and posts it as a scheduled tweet with images.

@@ -1,36 +1,77 @@
 # Architecture
 
+The bot is designed with a clear separation between its reusable core logic and domain-specific, deployable scripts.
+
 ```
-src/
-  bot/
-    auth.py          # Twitter v1.1 OAuth1 + bearer utilities
-    twitter_bot.py   # Mentions fetch, parent tweet, replies threading
-    blacklist.py     # Simple blacklist checks
-    guardrails.py    # Safety/quality checks
-    utils.py         # URL summarization, helpers
-    x_auth.py        # X OAuth2 (PKCE + refresh) + media upload headers
-  scripts/
-    reply_mentions.py  # Orchestrates mention processing and replies
-    post_advisories.py # Fetch advisories, render images, upload media, post
-    search_and_reply.py# Optional proactive search (disabled by default)
-  bot_checker/
-    checker.py       # Builds mention report payloads
-    slack.py         # Slack client for notifications
+/
+├── src/
+│   ├── bot/           # Core, generic, domain-agnostic logic
+│   │   ├── auth.py
+│   │   ├── config.py    # Loads and serves config.json
+│   │   ├── guardrails.py  # Config-driven topic validation
+│   │   ├── models.py    # Pydantic models for LLM responses
+│   │   └── utils.py     # Generic utilities (URL summarizer, etc.)
+│   │
+│   └── scripts/       # Example implementations for specific domains
+│       ├── reply_mentions.py
+│       └── post_advisories.py
+│
+└── config.json        # Central file to control the bot's domain and behavior
 ```
 
-`main.py` defines Modal functions for scheduling:
-- `scheduled_twitter_bot`: mention replies every 5 minutes
-- `scheduled_checker`: hourly Slack updates
-- `scheduled_post_advisories`: daily advisory posting (6 AM UTC)
-- `@app.local_entrypoint()`: local test entrypoint for advisories
+## Functional Diagram
 
-## Reply flow
+The diagram below illustrates how a user mention is processed. The central `config.json` file dictates the prompts, API endpoints, and keywords used by the generic core logic.
 
-1. `TwitterBot.fetch_mentions(window)` pulls mentions, filters self-replies
-2. Parent tweet is fetched for context; URLs are summarized
-3. Guardrails run; blacklist checked
-4. Key topics are extracted (OpenAI); details are fetched from a knowledge source
-5. Replies generated (Gemini/OpenAI) and posted as a thread
+```latex
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=1.5cm and 2cm,
+    every node/.style={align=center},
+    input/.style={rectangle, rounded corners, draw, fill=blue!10, minimum height=1cm, minimum width=2.5cm},
+    bot/.style={rectangle, rounded corners, draw, fill=green!10, minimum height=3cm, minimum width=3cm},
+    core/.style={rectangle, draw, fill=yellow!10, dashed, minimum height=1cm},
+    output/.style={rectangle, rounded corners, draw, fill=purple!10, minimum height=1cm, minimum width=2.5cm},
+    config/.style={cylinder, shape border rotate=90, draw, fill=orange!10, minimum height=1.2cm, aspect=0.4},
+    arrow/.style={-stealth, thick}
+]
+
+% Nodes
+\node[input] (mention) {User Mention};
+\node[bot, right=of mention] (twity) {Twity Bot};
+\node[config, below=of twity, yshift=0.5cm] (config) {config.json};
+
+% Core Logic Nodes inside a fitted node
+\node[core, above right=0.2cm and 0.5cm of twity] (guardrails) {Guardrails};
+\node[core, below=0.2cm of guardrails] (llm) {LLM Prompts};
+\node[core, below=0.2cm of llm] (api) {API Calls};
+\node[fit=(guardrails) (llm) (api), draw, rounded corners, fill=gray!5, label={[yshift=0.2cm]above:Core Logic}] (core_logic) {};
+
+\node[output, right=of core_logic] (reply) {Generated Reply};
+
+% Arrows
+\draw[arrow] (mention) -> (twity);
+\draw[arrow] (twity) -> (core_logic);
+\draw[arrow, dashed] (config) -> (core_logic);
+\draw[arrow] (core_logic) -> (reply);
+
+\end{tikzpicture}
+\end{document}
+```
+*This is a LaTeX/TikZ diagram. You can render it using any standard LaTeX compiler to see a visual representation of the flow.*
+
+## Reply Flow
+
+1.  A script (e.g., `reply_mentions.py`) fetches a mention.
+2.  The `Guardrails` class in `src/bot` is called. It uses the `topic_field` from `config.json` to check if the mention is relevant.
+3.  If relevant, the bot extracts key entities (like `CVE`s in the security example) based on the `entity_type` and `entity_id_format` in the config.
+4.  Details for these entities are fetched from the `entity_details_url` defined in the config.
+5.  An LLM generates a response using a system prompt constructed from the `expert_role` and `key_attributes` in the config.
+6.  The final reply is posted to Twitter.
 
 ## Advisories flow
 
