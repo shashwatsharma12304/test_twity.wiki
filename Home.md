@@ -1,8 +1,11 @@
 # Twity: AI Twitter Bot
 
-<img src="images/twity_func.png" alt="Twity Functionality" width="500" align="right">
-
-![Tweety](images/tweety.png)
+<table>
+  <tr>
+    <td valign="top"><img src="images/tweety.png" alt="Tweety" width="250"></td>
+    <td valign="top"><img src="images/twity_func.png" alt="Twity Functionality" width="550"></td>
+  </tr>
+</table>
 
 An AI-assisted X/Twitter bot that replies to mentions with context-aware answers and posts daily scheduled content. It integrates OpenAI/Gemini for reasoning, applies guardrails, and supports scheduled jobs via Modal and Slack notifications.
 
