@@ -1,5 +1,7 @@
 # Transilience Twitter Bot
 
+![Tweety](images/tweety.png)
+
 An AI-assisted X/Twitter bot that replies to mentions with security-aware answers and posts daily threat-intelligence advisories. It integrates OpenAI/Gemini for reasoning, applies guardrails, and supports scheduled jobs via Modal and Slack notifications.
 
 ## What this bot does
