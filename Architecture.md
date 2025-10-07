@@ -19,51 +19,6 @@ The bot is designed with a clear separation between its reusable core logic and 
 └── config.json        # Central file to control the bot's domain and behavior
 ```
 
-## Functional Diagram
-
-The diagram below illustrates how a user mention is processed. The central `config.json` file dictates the prompts, API endpoints, and keywords used by the generic core logic.
-
-```latex
-\documentclass{standalone}
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows, positioning, fit}
-
-\begin{document}
-\begin{tikzpicture}[
-    node distance=1.5cm and 2cm,
-    every node/.style={align=center},
-    input/.style={rectangle, rounded corners, draw, fill=blue!10, minimum height=1cm, minimum width=2.5cm},
-    bot/.style={rectangle, rounded corners, draw, fill=green!10, minimum height=3cm, minimum width=3cm},
-    core/.style={rectangle, draw, fill=yellow!10, dashed, minimum height=1cm},
-    output/.style={rectangle, rounded corners, draw, fill=purple!10, minimum height=1cm, minimum width=2.5cm},
-    config/.style={cylinder, shape border rotate=90, draw, fill=orange!10, minimum height=1.2cm, aspect=0.4},
-    arrow/.style={-stealth, thick}
-]
-
-% Nodes
-\node[input] (mention) {User Mention};
-\node[bot, right=of mention] (twity) {Twity Bot};
-\node[config, below=of twity, yshift=0.5cm] (config) {config.json};
-
-% Core Logic Nodes inside a fitted node
-\node[core, above right=0.2cm and 0.5cm of twity] (guardrails) {Guardrails};
-\node[core, below=0.2cm of guardrails] (llm) {LLM Prompts};
-\node[core, below=0.2cm of llm] (api) {API Calls};
-\node[fit=(guardrails) (llm) (api), draw, rounded corners, fill=gray!5, label={[yshift=0.2cm]above:Core Logic}] (core_logic) {};
-
-\node[output, right=of core_logic] (reply) {Generated Reply};
-
-% Arrows
-\draw[arrow] (mention) -> (twity);
-\draw[arrow] (twity) -> (core_logic);
-\draw[arrow, dashed] (config) -> (core_logic);
-\draw[arrow] (core_logic) -> (reply);
-
-\end{tikzpicture}
-\end{document}
-```
-*This is a LaTeX/TikZ diagram. You can render it using any standard LaTeX compiler to see a visual representation of the flow.*
-
 ## Reply Flow
 
 1.  A script (e.g., `reply_mentions.py`) fetches a mention.
