@@ -1,4 +1,4 @@
-# Transilience Twitter Bot
+# Twity: AI Twitter Bot
 
 ![Tweety](images/tweety.png)
 

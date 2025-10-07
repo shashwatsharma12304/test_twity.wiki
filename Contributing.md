@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving the Transilience Twitter Bot!
+Thanks for your interest in improving Twity!
 
 ## How to contribute
 
