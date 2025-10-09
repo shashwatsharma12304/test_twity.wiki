@@ -4,5 +4,6 @@
 - [Configuration](Configuration)
 - [Architecture](Architecture)
 - [API Reference](API)
+- [Examples](Examples)
 - [Development](Development)
 - [Contributing](Contributing)
