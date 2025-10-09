@@ -81,14 +81,14 @@ BI_MIDDLEWARE_URL=https://marketintel.yourdomain/api
   python -m modal setup
   ```
 
-  This logs you in and stores credentials locally. ([docs.slack.dev][1])
+  This logs you in and stores credentials locally.
 * For CI/non-interactive, generate tokens:
 
   ```bash
   modal token new
   ```
 
-  This prints `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` you can export in CI. ([mode.com][2])
+  This prints `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` you can export in CI.)
 
 **X (Twitter) API keys and tokens**
 
@@ -97,7 +97,7 @@ BI_MIDDLEWARE_URL=https://marketintel.yourdomain/api
    * **API Key** & **API Key Secret** (a.k.a. consumer key/secret)
    * **Access Token** & **Access Token Secret** (OAuth 1.0a User Context)
    * **Bearer Token** (App-only)
-     Official docs: App auth + user lookup. ([python.langchain.com][3])
+     Official docs: App auth + user lookup.
 2. Get your bot’s **numeric user ID**:
 
    ```bash
@@ -110,11 +110,11 @@ BI_MIDDLEWARE_URL=https://marketintel.yourdomain/api
 
 **OpenAI API key**
 
-* Create a key in the OpenAI Platform → API keys page and copy it as `OPENAI_API_KEY`. ([Analytics Vidhya][4])
+* Create a key in the OpenAI Platform → API keys page and copy it as `OPENAI_API_KEY`. 
 
 **Perplexity API key (only if you call it directly)**
 
-* If you later use Perplexity’s API directly, generate a key in their API portal (Billing may be required), then set an env like `PERPLEXITY_API_KEY` in your own proxy. ([docs.perplexity.ai][5])
+* If you later use Perplexity’s API directly, generate a key in their API portal (Billing may be required), then set an env like `PERPLEXITY_API_KEY` in your own proxy.
 
 ---
 
@@ -197,7 +197,7 @@ You **don’t** need to write Modal boilerplate — it’s already in `twity/mai
 * `scheduled_checker` → hourly health check/Slack notifier
 * `scheduled_post_advisories` → daily advisories at 06:00 UTC (use only if required)
 
-It builds a container image with your repo sources and installs dependencies. Schedules are declared via `modal.Cron(...)`. ([Neon][6])
+It builds a container image with your repo sources and installs dependencies. Schedules are declared via `modal.Cron(...)`. 
 
 ---
 
@@ -228,7 +228,7 @@ When you’re happy with a test run, **deploy** the app. This activates the cron
 modal deploy twity/main.py
 ```
 
-Deploy reference. ([modalgpu.com][7])
+Deploy reference. 
 
 > * `scheduled_twitter_bot` will now run every 5 minutes
 > * `scheduled_checker` runs hourly
